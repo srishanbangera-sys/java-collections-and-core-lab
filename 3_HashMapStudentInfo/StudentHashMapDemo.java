@@ -215,21 +215,24 @@ public class StudentHashMapDemo {
                         System.out.println("Current Details: " + existing);
                         System.out.print("Enter New Name (or press Enter to keep '" + existing.getName() + "'): ");
                         String newName = scanner.nextLine().trim();
-                        if (!newName.isEmpty()) existing.setName(newName);
 
                         System.out.print("Enter New Department (or press Enter to keep '" + existing.getDepartment() + "'): ");
                         String newDept = scanner.nextLine().trim();
-                        if (!newDept.isEmpty()) existing.setDepartment(newDept);
 
                         System.out.print("Enter New GPA (or press Enter to keep " + existing.getGpa() + "): ");
                         String newGpaStr = scanner.nextLine().trim();
-                        if (!newGpaStr.isEmpty()) existing.setGpa(Double.parseDouble(newGpaStr));
+                        double newGpa = newGpaStr.isEmpty() ? existing.getGpa() : Double.parseDouble(newGpaStr);
 
                         System.out.print("Enter New Email (or press Enter to keep '" + existing.getEmail() + "'): ");
                         String newEmail = scanner.nextLine().trim();
-                        if (!newEmail.isEmpty()) existing.setEmail(newEmail);
 
-                        studentMap.replace(updateRoll, existing);
+                        // Replace only after all input has been read and validated.
+                        Student updatedStudent = new Student(updateRoll,
+                                newName.isEmpty() ? existing.getName() : newName,
+                                newDept.isEmpty() ? existing.getDepartment() : newDept,
+                                newGpa,
+                                newEmail.isEmpty() ? existing.getEmail() : newEmail);
+                        studentMap.replace(updateRoll, updatedStudent);
                         System.out.println("SUCCESS: Updated student record using replace(" + updateRoll + ", ...)");
                         System.out.println("Updated Record: " + studentMap.get(updateRoll));
                         break;
