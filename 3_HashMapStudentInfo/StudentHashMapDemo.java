@@ -270,9 +270,14 @@ public class StudentHashMapDemo {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input format! Please enter valid numeric input.");
+            } catch (NoSuchElementException e) {
+                // End-of-input can occur at the menu or midway through an edit.
+                running = false;
+                System.out.println("Input closed. Exiting HashMap Student System.");
             }
         }
 
+        scanner.close();
         System.out.println("\n==========================================================================================");
         System.out.println("                            HASHMAP DEMO COMPLETED SUCCESSFULLY");
         System.out.println("==========================================================================================");
