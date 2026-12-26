@@ -111,6 +111,7 @@ class LibraryManagerService {
 
     // 4. Queue (LinkedList): FIFO Waitlist / Borrow Request Queue
     private final Queue<BorrowRequest> borrowQueue = new LinkedList<>();
+    private long nextBorrowRequestId = 101;
 
     // 5. TreeSet: Automatically sorted view of books by Title
     private final SortedSet<Book> sortedCatalogTree = Collections.synchronizedSortedSet(new TreeSet<>());
@@ -185,7 +186,7 @@ class LibraryManagerService {
             res.put("message", "Book successfully issued to " + borrowerName);
         } else {
             // Book is currently issued -> Add to Waitlist Queue (LinkedList)
-            String reqId = "REQ-" + (borrowQueue.size() + 101);
+            String reqId = "REQ-" + nextBorrowRequestId++;
             BorrowRequest req = new BorrowRequest(reqId, isbn, borrowerName);
             borrowQueue.offer(req); // Queue offer (FIFO)
 
