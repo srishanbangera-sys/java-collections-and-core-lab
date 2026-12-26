@@ -64,11 +64,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 enum Grade {
     A_PLUS("A+", 4.0, 90.0, 100.0, "Outstanding Performance"),
-    A("A", 3.7, 80.0, 89.9, "Excellent Performance"),
-    B("B", 3.0, 70.0, 79.9, "Good Performance"),
-    C("C", 2.0, 60.0, 69.9, "Satisfactory Performance"),
-    D("D", 1.0, 50.0, 59.9, "Pass"),
-    F("F", 0.0, 0.0, 49.9, "Fail - Needs Retake");
+    A("A", 3.7, 80.0, 90.0, "Excellent Performance"),
+    B("B", 3.0, 70.0, 80.0, "Good Performance"),
+    C("C", 2.0, 60.0, 70.0, "Satisfactory Performance"),
+    D("D", 1.0, 50.0, 60.0, "Pass"),
+    F("F", 0.0, 0.0, 50.0, "Fail - Needs Retake");
 
     private final String letter;
     private final double gradePoint;
@@ -91,11 +91,12 @@ enum Grade {
     public String getDescription() { return description; }
 
     /**
-     * Determines Grade Enum based on double score.
+     * Determines Grade Enum based on double score. Upper bounds are exclusive
+     * except for A+, so fractional scores between whole-number thresholds are covered.
      */
     public static Grade fromScore(double score) {
         for (Grade g : Grade.values()) {
-            if (score >= g.minScore && score <= g.maxScore) {
+            if (score >= g.minScore && (score < g.maxScore || (g == A_PLUS && score == g.maxScore))) {
                 return g;
             }
         }
