@@ -323,6 +323,10 @@ public class StudentGradingApp {
     }
 
     static class StudentsApiHandler implements HttpHandler {
+        private static boolean hasStudentId(String id) {
+            return records.stream().anyMatch(record -> record.getId().equals(id));
+        }
+
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             String method = exchange.getRequestMethod();
@@ -355,7 +359,22 @@ public class StudentGradingApp {
                 String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                 Map<String, String> params = parseFormOrJson(body);
 
-                String id = params.getOrDefault("id", "STU" + (records.size() + 101));
+                String id = params.get("id");
+                if (id == null) {
+                    int suffix = records.size() + 101;
+                    do {
+                        id = "STU" + suffix++;
+                    } while (hasStudentId(id));
+                } else {
+                    id = id.trim();
+                }
+                if (id.isEmpty() || hasStudentId(id)) {
+                    Map<String, Object> resp = new HashMap<>();
+                    resp.put("success", false);
+                    resp.put("message", "Student ID must be non-empty and unique.");
+                    sendJsonResponse(exchange, 400, toJson(resp));
+                    return;
+                }
                 String name = params.getOrDefault("name", "Unknown");
                 String course = params.getOrDefault("courseName", "General Course");
                 
